@@ -1,6 +1,6 @@
 # Goal
 
-[Command](#command) · [Goal](#goal-1) · [Suggestions](#suggestions)
+[Command](#command) · [Goal](#goal-1)
 
 ## Command
 
@@ -12,8 +12,4 @@
 
 ## Goal
 
-Let users add a JetKVM instance by entering its custom name and IP address. Use browser-style tabs at the top of the page to switch instances. Selecting a tab loads that instance’s IP address in the iframe below.
-
-## Suggestions
-
-Use the custom name as the tab label so users can identify each device.
+Let users add a JetKVM instance by entering its custom name and IP address. Show a browser-style tab at the top of the page for each instance, labeled with its custom name. Selecting a tab opens that instance in the iframe below using its IP address.
