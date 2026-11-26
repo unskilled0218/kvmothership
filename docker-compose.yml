@@ -1,9 +1,24 @@
+x-app-user: &app-user "${APP_USER:-1000:1000}"
+x-storage: &storage
+  image: git.lan/dev/jetkvm-mothership:0.4.1
+  volumes:
+    - ./data:/data
+
 services:
+  init-data:
+    <<: *storage
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    command: [node, init-data.js, *app-user]
   app:
-    image: git.lan/dev/jetkvm-mothership:0.4.0
-    user: "1000:1000"
+    <<: *storage
+    user: *app-user
+    depends_on:
+      init-data:
+        condition: service_completed_successfully
     ports:
       - "5009:8080"
-    volumes:
-      - ./data:/data
     restart: unless-stopped

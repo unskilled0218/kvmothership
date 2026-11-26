@@ -4,3 +4,5 @@
 !package.json
 !public/
 !public/**
+!scripts/
+!scripts/init-data.js
