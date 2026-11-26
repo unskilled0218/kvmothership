@@ -6,11 +6,14 @@
 
 - webui for iframe multiple jetkvm instance
 - browser style tab nav on top
+- add jetkvm instance field
+  - custom name
+  - jetkvm's ip
 
 ## Goal
 
-Use browser-style tabs at the top of one web page to switch between JetKVM instances. Show the selected instance in an iframe below the tabs.
+Let users add a JetKVM instance by entering its custom name and IP address. Use browser-style tabs at the top of the page to switch instances. Selecting a tab loads that instance’s IP address in the iframe below.
 
 ## Suggestions
 
-Label each tab with its device name so users can tell which machine they are controlling.
+Use the custom name as the tab label so users can identify each device.
