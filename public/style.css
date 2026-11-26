@@ -1,0 +1,31 @@
+:root {color-scheme:dark; font:16px system-ui,sans-serif; background:#111820; color:#f3f6f9}
+* {box-sizing:border-box}
+body {margin:0; height:100dvh; display:flex; flex-direction:column}
+header {display:flex; gap:8px; padding:6px 8px; height:56px; flex:none; background:#202a35}
+#tabs {min-width:0; flex:1; display:flex; gap:4px; overflow-x:auto; scrollbar-width:thin}
+button,input {font:inherit; font-size:15px; border-radius:6px}
+button {border:0; padding:0 14px; min-height:44px; font-weight:650; color:inherit; background:#364859; cursor:pointer}
+[role=tab] {min-height:0; flex:none; max-width:180px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-weight:400; background:transparent}
+[aria-selected=true] {background:#314050; box-shadow:inset 0 -3px #75b8ff; font-weight:700}
+:focus-visible {outline:3px solid #75b8ff; outline-offset:1px}
+[role=tab]:focus-visible {outline-offset:-3px}
+main,#video {min-height:0; flex:1; display:grid}
+#empty {margin:auto; padding:16px; text-align:center}
+h1 {font-size:28px} p {color:#bfcdd9; margin-bottom:32px}
+.primary {color:#101820; background:#91c6ff}
+button:disabled {background:#455260; color:#cfd8df; cursor:default}
+#panel {min-width:0; min-height:0; display:flex; flex-direction:column}
+[hidden] {display:none!important}
+aside {display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 12px; font-size:14px; background:#0d131a}
+#status {overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+a {color:#91c6ff; flex:none}
+iframe {width:100%; height:100%; border:0; background:#101419}
+dialog {width:min(440px,calc(100% - 32px)); border:0; border-radius:12px; padding:24px; background:#263340; color:inherit}
+dialog::backdrop {background:#090e14bd}
+h2 {margin:0 0 32px; font-size:24px}
+label,input,small {display:block}
+label {margin:24px 0 8px}
+input {width:100%; height:44px; padding:0 12px; color:inherit; border:1px solid #8598ab; background:#101820}
+[aria-invalid=true] {border-color:#ffbdc5}
+small {margin-top:6px; color:#ffbdc5}
+footer {display:flex; justify-content:flex-end; gap:8px; margin-top:40px}
