@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720"><rect width="100%" height="100%" fill="#111820"/><rect x="0" y="0" width="1200" height="56.00000000000001" rx="0" fill="#202a35" opacity="1"/>
+<rect x="8" y="6" width="92" height="44" rx="0" fill="#314050" opacity="1"/>
+<text x="20" y="33" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">Rack A</text>
+<rect x="8" y="47" width="92" height="3" rx="0" fill="#75b8ff" opacity="1"/>
+<text x="116" y="33" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">Rack B</text>
+<rect x="1060" y="6" width="132" height="44" rx="0" fill="#364859" opacity="1"/>
+<text x="1072" y="33" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">+ Add instance</text>
+<rect x="0" y="56" width="1200" height="56" rx="0" fill="#0d131a" opacity="1"/>
+<text x="12" y="84" fill="#f3f6f9" font-size="14" font-family="system-ui,sans-serif">Rack A · https://jetkvm.example.com/</text>
+<text x="886" y="88" fill="#91c6ff" font-size="14" font-family="system-ui,sans-serif">Open device directly</text>
+<rect x="1042" y="62" width="58" height="44" rx="0" fill="#364859" opacity="1"/>
+<text x="1054" y="89" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">Edit</text>
+<rect x="1108" y="62" width="80" height="44" rx="0" fill="#364859" opacity="1"/>
+<text x="1120" y="89" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">Remove</text>
+<text x="542" y="376" fill="#bfcdd9" font-size="16" font-family="system-ui,sans-serif">Remote console</text>
+<rect x="0" y="0" width="1200" height="720" rx="0" fill="#090e14" opacity="0.74"/>
+<rect x="380" y="175" width="440" height="370" rx="0" fill="#263340" opacity="1"/>
+<text x="404" y="221" fill="#f3f6f9" font-size="24" font-family="system-ui,sans-serif">Edit instance</text>
+<text x="404" y="268" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">Custom name</text>
+<rect x="404" y="278" width="392" height="44" rx="0" fill="#8598ab" opacity="1"/>
+<rect x="405" y="279" width="390" height="42" rx="0" fill="#101820" opacity="1"/>
+<text x="416" y="304" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">Rack A</text>
+<text x="404" y="352" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">URL or IP address</text>
+<rect x="404" y="362" width="392" height="44" rx="0" fill="#8598ab" opacity="1"/>
+<rect x="405" y="363" width="390" height="42" rx="0" fill="#101820" opacity="1"/>
+<text x="416" y="388" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">https://jetkvm.example.com/</text>
+<text x="404" y="431" fill="#bfcdd9" font-size="14" font-family="system-ui,sans-serif">Example: https://kvm.example.com/ or 192.168.0.9</text>
+<rect x="586" y="477" width="76" height="44" rx="0" fill="#364859" opacity="1"/>
+<text x="598" y="504" fill="#f3f6f9" font-size="15" font-family="system-ui,sans-serif">Cancel</text>
+<rect x="670" y="477" width="126" height="44" rx="0" fill="#91c6ff" opacity="1"/>
+<text x="682" y="504" fill="#101820" font-size="15" font-family="system-ui,sans-serif">Save changes</text></svg>
