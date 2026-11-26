@@ -1,6 +1,6 @@
 x-app-user: &app-user "1000:1000"
 x-storage: &storage
-  image: git.lan/dev/jetkvm-mothership:0.6.0
+  image: git.lan/dev/kvmothership:0.6.0
   volumes:
     - ./data:/data
 
