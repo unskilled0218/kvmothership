@@ -1,0 +1,182 @@
+<svg width="1200" xmlns="http://www.w3.org/2000/svg" height="720" viewBox="0 0 1200 720" style="-webkit-print-color-adjust::exact" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1">
+  <style>
+  </style>
+  <g id="shape-43289d42-2571-80a6-8009-011b4fc675e7">
+    <defs>
+      <clipPath id="frame-clip-43289d42-2571-80a6-8009-011b4fc675e7-render-181" class="frame-clip frame-clip-def">
+        <rect rx="0" ry="0" x="0" y="0" width="1200" height="720" transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)">
+        </rect>
+      </clipPath>
+    </defs>
+    <g class="frame-container-wrapper">
+      <g class="frame-container-blur">
+        <g class="frame-container-shadows">
+          <g clip-path="url(#frame-clip-43289d42-2571-80a6-8009-011b4fc675e7-render-181)" fill="none">
+            <g class="fills" id="fills-43289d42-2571-80a6-8009-011b4fc675e7">
+              <rect rx="0" ry="0" x="0" y="0" width="1200" height="720" transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="frame-background" style="fill:#111820">
+              </rect>
+            </g>
+            <g class="frame-children">
+              <g id="shape-43289d42-2571-80a6-8009-011b4fe39eb5">
+                <g class="fills" id="fills-43289d42-2571-80a6-8009-011b4fe39eb5">
+                  <rect rx="0" ry="0" x="0" y="0" transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" width="1200" height="56.00000000000001" style="fill:#202a35">
+                  </rect>
+                </g>
+              </g>
+              <g id="shape-43289d42-2571-80a6-8009-011b4febd57d">
+                <g class="fills" id="fills-43289d42-2571-80a6-8009-011b4febd57d">
+                  <rect rx="6" ry="6" x="1056" y="6" transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" width="136" height="44" style="fill:#314050">
+                  </rect>
+                </g>
+              </g>
+              <g id="shape-43289d42-2571-80a6-8009-011b4ff40af8">
+                <g transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="text-container" x="1070" y="18" width="96" height="18" rx="0" ry="0">
+                  <defs>
+                    <pattern patternUnits="objectBoundingBox" width="95.76666259765625" height="21.5" id="fill-0-render-184-0">
+                      <g>
+                        <rect width="95.76666259765625" height="21.5" style="fill:#ffffff">
+                        </rect>
+                      </g>
+                    </pattern>
+                  </defs>
+                  <g class="fills" id="fills-43289d42-2571-80a6-8009-011b4ff40af8">
+                    <text x="1070" y="37.75" dominant-baseline="ideographic" textLength="95.76666259765625" lengthAdjust="spacingAndGlyphs" style="text-transform:none;font-family:sourcesanspro;letter-spacing:normal;font-style:normal;font-weight:700;white-space:pre;font-size:15px;text-decoration:none;direction:ltr;fill:#ffffff">+ Add instance</text>
+                  </g>
+                </g>
+              </g>
+              <g id="shape-43289d42-2571-80a6-8009-011b50008229">
+                <g transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="text-container" x="490" y="278" width="202" height="34" rx="0" ry="0">
+                  <defs>
+                    <pattern patternUnits="objectBoundingBox" width="201.5" height="39" id="fill-0-render-185-0">
+                      <g>
+                        <rect width="201.5" height="39" style="fill:#ffffff">
+                        </rect>
+                      </g>
+                    </pattern>
+                  </defs>
+                  <g class="fills" id="fills-43289d42-2571-80a6-8009-011b50008229">
+                    <text x="490" y="314.3000030517578" dominant-baseline="ideographic" textLength="201.5" lengthAdjust="spacingAndGlyphs" style="text-transform:none;font-family:sourcesanspro;letter-spacing:normal;font-style:normal;font-weight:700;white-space:pre;font-size:28px;text-decoration:none;direction:ltr;fill:#ffffff">No instances yet</text>
+                  </g>
+                </g>
+              </g>
+              <g id="shape-43289d42-2571-80a6-8009-011b50093f35">
+                <g transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="text-container" x="445" y="326" width="276" height="20" rx="0" ry="0">
+                  <defs>
+                    <pattern patternUnits="objectBoundingBox" width="275.33331298828125" height="21" id="fill-0-render-186-0">
+                      <g>
+                        <rect width="275.33331298828125" height="21" style="fill:#bfcdd9">
+                        </rect>
+                      </g>
+                    </pattern>
+                  </defs>
+                  <g class="fills" id="fills-43289d42-2571-80a6-8009-011b50093f35">
+                    <text x="445" y="346.1000061035156" dominant-baseline="ideographic" textLength="275.33331298828125" lengthAdjust="spacingAndGlyphs" style="text-transform:none;font-family:sourcesanspro;letter-spacing:normal;font-style:normal;font-weight:400;white-space:pre;font-size:16px;text-decoration:none;direction:ltr;fill:#bfcdd9">Add a JetKVM to open its remote console.</text>
+                  </g>
+                </g>
+              </g>
+              <g id="shape-43289d42-2571-80a6-8009-011b50114352">
+                <g class="fills" id="fills-43289d42-2571-80a6-8009-011b50114352">
+                  <rect rx="6" ry="6" x="536" y="374" transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" width="128" height="44" style="fill:#91c6ff">
+                  </rect>
+                </g>
+              </g>
+              <g id="shape-43289d42-2571-80a6-8009-011b5019a62b">
+                <g transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="text-container" x="550" y="386" width="85" height="18" rx="0" ry="0">
+                  <defs>
+                    <pattern patternUnits="objectBoundingBox" width="84.73333740234375" height="21.5" id="fill-0-render-188-0">
+                      <g>
+                        <rect width="84.73333740234375" height="21.5" style="fill:#101820">
+                        </rect>
+                      </g>
+                    </pattern>
+                  </defs>
+                  <g class="fills" id="fills-43289d42-2571-80a6-8009-011b5019a62b">
+                    <text x="550" y="405.75" dominant-baseline="ideographic" textLength="84.73333740234375" lengthAdjust="spacingAndGlyphs" style="text-transform:none;font-family:sourcesanspro;letter-spacing:normal;font-style:normal;font-weight:700;white-space:pre;font-size:15px;text-decoration:none;direction:ltr;fill:#101820">Add instance</text>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="shape-43289d42-2571-80a6-8009-011b4fe39eb5">
+    <g class="fills" id="fills-43289d42-2571-80a6-8009-011b4fe39eb5">
+      <rect rx="0" ry="0" x="0" y="0" transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" width="1200" height="56.00000000000001" style="fill:#202a35">
+      </rect>
+    </g>
+  </g>
+  <g id="shape-43289d42-2571-80a6-8009-011b4febd57d">
+    <g class="fills" id="fills-43289d42-2571-80a6-8009-011b4febd57d">
+      <rect rx="6" ry="6" x="1056" y="6" transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" width="136" height="44" style="fill:#314050">
+      </rect>
+    </g>
+  </g>
+  <g id="shape-43289d42-2571-80a6-8009-011b4ff40af8">
+    <g transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="text-container" x="1070" y="18" width="96" height="18" rx="0" ry="0">
+      <defs>
+        <pattern patternUnits="objectBoundingBox" width="95.76666259765625" height="21.5" id="fill-0-render-191-0">
+          <g>
+            <rect width="95.76666259765625" height="21.5" style="fill:#ffffff">
+            </rect>
+          </g>
+        </pattern>
+      </defs>
+      <g class="fills" id="fills-43289d42-2571-80a6-8009-011b4ff40af8">
+        <text x="1070" y="37.75" dominant-baseline="ideographic" textLength="95.76666259765625" lengthAdjust="spacingAndGlyphs" style="text-transform:none;font-family:sourcesanspro;letter-spacing:normal;font-style:normal;font-weight:700;white-space:pre;font-size:15px;text-decoration:none;direction:ltr;fill:#ffffff">+ Add instance</text>
+      </g>
+    </g>
+  </g>
+  <g id="shape-43289d42-2571-80a6-8009-011b50008229">
+    <g transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="text-container" x="490" y="278" width="202" height="34" rx="0" ry="0">
+      <defs>
+        <pattern patternUnits="objectBoundingBox" width="201.5" height="39" id="fill-0-render-192-0">
+          <g>
+            <rect width="201.5" height="39" style="fill:#ffffff">
+            </rect>
+          </g>
+        </pattern>
+      </defs>
+      <g class="fills" id="fills-43289d42-2571-80a6-8009-011b50008229">
+        <text x="490" y="314.3000030517578" dominant-baseline="ideographic" textLength="201.5" lengthAdjust="spacingAndGlyphs" style="text-transform:none;font-family:sourcesanspro;letter-spacing:normal;font-style:normal;font-weight:700;white-space:pre;font-size:28px;text-decoration:none;direction:ltr;fill:#ffffff">No instances yet</text>
+      </g>
+    </g>
+  </g>
+  <g id="shape-43289d42-2571-80a6-8009-011b50093f35">
+    <g transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="text-container" x="445" y="326" width="276" height="20" rx="0" ry="0">
+      <defs>
+        <pattern patternUnits="objectBoundingBox" width="275.33331298828125" height="21" id="fill-0-render-193-0">
+          <g>
+            <rect width="275.33331298828125" height="21" style="fill:#bfcdd9">
+            </rect>
+          </g>
+        </pattern>
+      </defs>
+      <g class="fills" id="fills-43289d42-2571-80a6-8009-011b50093f35">
+        <text x="445" y="346.1000061035156" dominant-baseline="ideographic" textLength="275.33331298828125" lengthAdjust="spacingAndGlyphs" style="text-transform:none;font-family:sourcesanspro;letter-spacing:normal;font-style:normal;font-weight:400;white-space:pre;font-size:16px;text-decoration:none;direction:ltr;fill:#bfcdd9">Add a JetKVM to open its remote console.</text>
+      </g>
+    </g>
+  </g>
+  <g id="shape-43289d42-2571-80a6-8009-011b50114352">
+    <g class="fills" id="fills-43289d42-2571-80a6-8009-011b50114352">
+      <rect rx="6" ry="6" x="536" y="374" transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" width="128" height="44" style="fill:#91c6ff">
+      </rect>
+    </g>
+  </g>
+  <g id="shape-43289d42-2571-80a6-8009-011b5019a62b">
+    <g transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)" class="text-container" x="550" y="386" width="85" height="18" rx="0" ry="0">
+      <defs>
+        <pattern patternUnits="objectBoundingBox" width="84.73333740234375" height="21.5" id="fill-0-render-195-0">
+          <g>
+            <rect width="84.73333740234375" height="21.5" style="fill:#101820">
+            </rect>
+          </g>
+        </pattern>
+      </defs>
+      <g class="fills" id="fills-43289d42-2571-80a6-8009-011b5019a62b">
+        <text x="550" y="405.75" dominant-baseline="ideographic" textLength="84.73333740234375" lengthAdjust="spacingAndGlyphs" style="text-transform:none;font-family:sourcesanspro;letter-spacing:normal;font-style:normal;font-weight:700;white-space:pre;font-size:15px;text-decoration:none;direction:ltr;fill:#101820">Add instance</text>
+      </g>
+    </g>
+  </g>
+</svg>
