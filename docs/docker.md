@@ -4,7 +4,7 @@
 
 ## Start
 
-Follow the [one-time DNS setup](console-proxy.md), use the updated `docker-compose.yml`, run `docker compose up -d` and open the configured dashboard origin (default `http://dev.lan:5009`). Before publication, run `docker build -t git.lan/dev/jetkvm-mothership:0.5.0 .` followed by `docker compose up -d --pull never`.
+Use the updated `docker-compose.yml`, run `docker compose up -d` and open the configured dashboard origin (default `http://192.168.0.15:5009`). Follow [IP-only console setup](console-proxy.md) to add a device. Before publication, run `docker build -t git.lan/dev/jetkvm-mothership:0.6.0 .` followed by `docker compose up -d --pull never`.
 
 ## Storage and identity
 

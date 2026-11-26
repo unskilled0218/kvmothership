@@ -1,6 +1,6 @@
 x-app-user: &app-user "1000:1000"
 x-storage: &storage
-  image: git.lan/dev/jetkvm-mothership:0.5.0
+  image: git.lan/dev/jetkvm-mothership:0.6.0
   volumes:
     - ./data:/data
 
@@ -17,11 +17,12 @@ services:
     <<: *storage
     user: *app-user
     environment:
-      MOTHERSHIP_ORIGIN: "http://dev.lan:5009"
-      CONSOLE_DOMAIN: "kvm.lan"
+      MOTHERSHIP_ORIGIN: "http://192.168.0.15:5009"
+      CONSOLE_PORTS: "5110-5141"
     depends_on:
       init-data:
         condition: service_completed_successfully
     ports:
       - "5009:8080"
+      - "5110-5141:5110-5141"
     restart: unless-stopped

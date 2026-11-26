@@ -10,7 +10,7 @@ async function api(method, id, data) {
   const response = await fetch('/api/instances' + (id ? `/${id}` : ''), {
     method, headers: data && {'Content-Type':'application/json'}, body: data && JSON.stringify(data)
   });
-  if (!response.ok) throw new Error(`Request failed (${response.status})`);
+  if (!response.ok) throw Object.assign(new Error(`Request failed (${response.status})`), {status:response.status});
   if (response.status !== 204) return response.json();
 }
 
@@ -18,7 +18,11 @@ async function write(modal, action) {
   if (busy) return;
   busy = true; modal.inert = true;
   const error = modal.querySelector('[role=alert]'); error.hidden = true;
-  try { await action(); } catch { error.hidden = false; }
+  error.dataset.defaultText ??= error.textContent;
+  try { await action(); } catch (failure) {
+    error.textContent = failure.status === 409 ? 'No unused console ports. Extend the configured port range and retry.' : error.dataset.defaultText;
+    error.hidden = false;
+  }
   finally { busy = false; modal.inert = false; }
 }
 for (const modal of document.querySelectorAll('dialog')) {

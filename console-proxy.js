@@ -3,6 +3,7 @@ import https from 'node:https';
 import { lookup } from 'node:dns/promises';
 import { BlockList, isIP } from 'node:net';
 import { deviceUrl } from './public/address.js';
+import { portCookies } from './port-consoles.js';
 
 const lan = new BlockList();
 for (const [ip,bits] of [['10.0.0.0',8],['172.16.0.0',12],['192.168.0.0',16]]) lan.addSubnet(ip,bits);
@@ -14,18 +15,19 @@ function clean(headers) {
   return result;
 }
 
-export function consoleProxy(origin, suffix) {
+export function consoleProxy(origin, suffix, range) {
   const dash = new URL(origin);
   if (dash.origin !== origin || !['http:','https:'].includes(dash.protocol) || !/^(?:[a-z0-9]+(?:-[a-z0-9]+)*\.)+[a-z0-9]+$/.test(suffix) || /^device-\d+\./.test(dash.hostname)) throw Error('Invalid MOTHERSHIP_ORIGIN or CONSOLE_DOMAIN');
   const active = new Map();
-  const consoleOrigin = id => `${dash.protocol}//device-${id}.${suffix}${dash.port ? ':'+dash.port : ''}`;
+  const jar = range && portCookies();
+  const consoleOrigin = (id,port) => range ? `${dash.protocol}//${dash.hostname}:${port}` : `${dash.protocol}//device-${id}.${suffix}${dash.port ? ':'+dash.port : ''}`;
   function describe(record) {
     const target = new URL(deviceUrl(record.address));
-    return {...record,consoleUrl:consoleOrigin(record.id)+target.pathname+target.search+target.hash};
+    return {...record,consoleUrl:consoleOrigin(record.id,record.consolePort)+target.pathname+target.search+target.hash};
   }
   function invalidate(id) { for (const close of active.get(String(id)) || []) close(); }
 
-  async function forward(req, downstream, head, find) {
+  async function forward(req, downstream, head, find, listenerPort) {
     const ws = head !== undefined;
     const fail = status => {
       if (downstream.destroyed) return;
@@ -33,12 +35,15 @@ export function consoleProxy(origin, suffix) {
       else if (!downstream.headersSent) downstream.writeHead(status).end(); else downstream.destroy();
     };
     const host = req.headers.host?.toLowerCase();
-    const id = /^device-([1-9]\d*)\./.exec(host)?.[1];
-    if (!id || dash.protocol+'//'+host !== consoleOrigin(id)) return fail(404);
-    const record = find(id);
+    const route = range ? listenerPort : /^device-([1-9]\d*)\./.exec(host)?.[1];
+    const publicOrigin = consoleOrigin(route,listenerPort);
+    if (!route || dash.protocol+'//'+host !== publicOrigin) return fail(404);
+    const record = find(route);
     if (!record) return fail(404);
+    const id = String(record.id);
     if (!/^\/(?!\/)/.test(req.url) || req.url.includes('\\') || (ws && (req.headers.upgrade?.toLowerCase() !== 'websocket' || req.method !== 'GET'))) return fail(400);
-    if (req.headers.origin && req.headers.origin !== consoleOrigin(id)) return fail(403);
+    if (req.headers.origin && req.headers.origin !== publicOrigin) return fail(403);
+    if (range && req.headers['sec-fetch-site'] === 'same-site' && !['navigate','nested-navigate'].includes(req.headers['sec-fetch-mode'])) return fail(403);
     if (!['GET','HEAD'].includes(req.method) && req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') return fail(403);
     const target = new URL(deviceUrl(record.address));
     const name = target.hostname.replace(/^\[|\]$/g,'');
@@ -48,8 +53,12 @@ export function consoleProxy(origin, suffix) {
     try {
       const ip = isIP(name) ? name : (await lookup(name)).address;
       if (!lan.check(ip,isIP(ip)===6?'ipv6':'ipv4') || target.username || target.password) return fail(403);
-      if (find(id)?.address !== record.address || downstream.destroyed) return fail(404);
+      if (find(route)?.address !== record.address || downstream.destroyed) return fail(404);
       const headers = clean(req.headers); headers.host = target.host;
+      if (jar) {
+        const cookies = jar.get(listenerPort,headers.cookie);
+        delete headers.cookie; if (cookies) headers.cookie = cookies;
+      }
       for (const key of Object.keys(headers)) if (/^(forwarded$|x-forwarded-|x-real-ip$)/.test(key)) delete headers[key];
       if (headers.origin) headers.origin = target.origin;
       delete headers.referer;
@@ -67,12 +76,12 @@ export function consoleProxy(origin, suffix) {
         delete out['x-frame-options'];
         const policies = String(out['content-security-policy'] || '').split(',').map(p=>p.split(';').filter(d=>d.trim() && !/^frame-ancestors(?:\s|$)/i.test(d.trim())).concat(`frame-ancestors ${origin}`).join('; '));
         out['content-security-policy'] = policies.join(', ');
-        if (out['set-cookie']) out['set-cookie'] = out['set-cookie'].map(c=>c.replace(/;\s*domain\s*=[^;]*/ig,''));
+        if (out['set-cookie']) out['set-cookie'] = out['set-cookie'].map(c=>jar ? jar.set(listenerPort,c) : c.replace(/;\s*domain\s*=[^;]*/ig,'')).filter(Boolean);
         if (out.location) {
           let redirect;
           try { redirect = new URL(out.location,new URL(req.url,target.origin)); } catch {}
           if (redirect?.origin !== target.origin) { response.destroy(); return fail(502); }
-          out.location = consoleOrigin(id)+redirect.pathname+redirect.search+redirect.hash;
+          out.location = publicOrigin+redirect.pathname+redirect.search+redirect.hash;
         }
         downstream.writeHead(response.statusCode,out); response.on('error',stop); response.pipe(downstream);
       });
@@ -88,5 +97,5 @@ export function consoleProxy(origin, suffix) {
       if (ws) upstream.end(); else req.pipe(upstream);
     } catch { fail(502); }
   }
-  return {dashboard:dash.host,describe,invalidate,forward};
+  return {dashboard:dash.host,describe,invalidate,forward,range};
 }

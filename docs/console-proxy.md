@@ -1,19 +1,17 @@
-# Built-in console proxy
+# IP-only console proxy
 
-[One-time setup](#one-time-setup) · [Add a device](#add-a-device) · [Troubleshooting](#troubleshooting)
+[Setup](#setup) · [Add a device](#add-a-device) · [Sessions and capacity](#sessions-and-capacity)
 
-## One-time setup
+## Setup
 
-Point the dashboard DNS record (for example `dev.lan`) and the wildcard `*.kvm.lan` at the Mothership server. A dnsmasq-compatible Pi-hole rule such as `address=/kvm.lan/192.168.0.10` maps the console zone to Mothership; replace the IP with your server’s address. Apply the rule using your Pi-hole version’s custom dnsmasq settings. Verify a generated name such as `device-1.kvm.lan` resolves from the browser machine.
-
-Compose defaults to `MOTHERSHIP_ORIGIN=http://dev.lan:5009` and `CONSOLE_DOMAIN=kvm.lan`. Set these in `.env` if your names or port differ. Access the dashboard at that exact origin. The container must use a resolver that knows your device records. For a standalone Node deployment set the same variables before `npm start`; without `MOTHERSHIP_ORIGIN` it retains direct iframe mode.
+In `docker-compose.yml` set `MOTHERSHIP_ORIGIN` to the dashboard’s LAN URL (default `http://192.168.0.15:5009`). Start Compose and open that address. Allow the dashboard port and console ports `5110–5141` on your trusted management LAN. No DNS, hosts-file or external proxy configuration is required.
 
 ## Add a device
 
-In Pi-hole, point `kvm-a.lan` at the physical JetKVM (for example `192.168.0.5`). In Mothership choose **Add instance** and enter `http://kvm-a.lan/`. The iframe opens on its own hostname, such as `device-1.kvm.lan:5009`. Numeric IDs keep names unique across renames and duplicate device labels. **Open device directly** still opens the original address. No Nginx Proxy Manager entry is needed.
+Choose **Add instance**, enter a name and a bare device IP such as `192.168.0.9`, and save. Mothership embeds the device through its own port, for example `http://192.168.0.15:5110/`. **Open device directly** goes to the original device address. Your browser still needs connectivity to the device for WebRTC.
 
-The proxy forwards HTTP and WebSockets only to saved private LAN destinations. Use it on a trusted management network: anyone with dashboard access can manage devices. Use separate entries for separate physical devices, since browser sessions belong to the instance hostname. Removing an entry disables its route. WebRTC video and input still require browser-to-device connectivity.
+## Sessions and capacity
 
-## Troubleshooting
+Each device gets a distinct browser origin. Mothership wraps upstream cookies as encrypted HttpOnly cookies and forwards only those authenticated for the selected port, including during WebSocket setup. Restarting Mothership preserves the port assignments but expires cookie-based logins. Keep other services on the same IP trusted because browsers send host cookies across ports.
 
-Unknown hosts return 404. Check wildcard DNS and make sure your dashboard URL matches `MOTHERSHIP_ORIGIN`. A 502 can indicate failed device DNS, unreachable HTTP or a TLS certificate the server does not trust. A 403 can indicate a non-private destination or unexpected origin. If iframe login cookies are blocked, use a common parent domain for the dashboard and console hosts. For HTTPS, terminate TLS for the dashboard and wildcard console hosts and forward their original Host headers and WebSocket upgrades.
+Existing saved instances get ports automatically. Renaming preserves the port. Deleting a device or editing its upstream origin retires the old port so another device cannot inherit its browser storage. The default pool supports 32 lifetime assignments. If exhausted, extend `CONSOLE_PORTS` and the matching Docker port mapping together, preserving existing ports, then recreate the service. One process supports up to 256 ports. Adding a device within the available pool needs no deployment edits.
