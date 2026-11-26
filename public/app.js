@@ -4,7 +4,26 @@ const $ = selector => document.querySelector(selector);
 const tabs = $('#tabs'), dialog = $('dialog'), form = $('form');
 const name = $('#name'), ip = $('#ip');
 const touched = new Set();
-let editing, selected, sequence = 0;
+let editing, selected, busy = false;
+
+async function api(method, id, data) {
+  const response = await fetch('/api/instances' + (id ? `/${id}` : ''), {
+    method, headers: data && {'Content-Type':'application/json'}, body: data && JSON.stringify(data)
+  });
+  if (!response.ok) throw new Error(`Request failed (${response.status})`);
+  if (response.status !== 204) return response.json();
+}
+
+async function write(modal, action) {
+  if (busy) return;
+  busy = true; modal.inert = true;
+  const error = modal.querySelector('[role=alert]'); error.hidden = true;
+  try { await action(); } catch { error.hidden = false; }
+  finally { busy = false; modal.inert = false; }
+}
+for (const modal of document.querySelectorAll('dialog')) {
+  modal.oncancel = event => { if (busy) event.preventDefault(); };
+}
 
 function validate() {
   const values = [name.value.trim(), deviceUrl(ip.value)];
@@ -19,6 +38,7 @@ function validate() {
 
 function openForm(tab) {
   editing = tab;
+  dialog.querySelector('[role=alert]').hidden = true;
   name.value = tab?.textContent ?? '';
   ip.value = tab?.dataset.address ?? '';
   $('#heading').textContent = tab ? 'Edit instance' : 'Add instance';
@@ -28,17 +48,19 @@ function openForm(tab) {
 for (const button of document.querySelectorAll('.open')) button.onclick = () => openForm(null);
 $('#edit').onclick = () => openForm(selected);
 $('#remove').onclick = () => {
+  $('#confirm [role=alert]').hidden = true;
   $('#remove-title').textContent = `Remove ${selected.textContent}?`;
   $('#confirm').showModal();
 };
 $('#keep').onclick = () => $('#confirm').close();
-$('#discard').onclick = () => {
+$('#discard').onclick = () => write($('#confirm'), async () => {
+  await api('DELETE',selected.dataset.id);
   const neighbor = selected.nextElementSibling ?? selected.previousElementSibling;
   $('#confirm').close(); selected.remove(); selected = null;
   if (neighbor) return select(neighbor);
   $('#video').replaceChildren(); $('#panel').hidden = true;
   $('#empty').hidden = false; $('#empty .open').focus();
-};
+});
 for (const field of [name, ip]) {
   field.oninput = validate;
   field.onblur = () => { touched.add(field); validate(); };
@@ -81,17 +103,31 @@ tabs.onkeydown = event => {
   event.preventDefault(); focusTab(items[(next + items.length) % items.length]);
 };
 
-form.onsubmit = event => {
-  event.preventDefault();
-  const url = deviceUrl(ip.value), label = name.value.trim();
-  if (!url || !label) return;
-  const tab = editing ?? document.createElement('button');
-  if (!editing) {
-    tab.id = `device-${++sequence}`;
+function render(record, existing) {
+  const tab = existing ?? document.createElement('button');
+  if (!existing) {
+    tab.id = `device-${record.id}`; tab.dataset.id = record.id;
     tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', 'panel');
     tab.onclick = () => select(tab); tabs.append(tab);
   }
-  tab.dataset.address = ip.value.trim();
-  tab.textContent = label; tab.title = label; tab.dataset.url = url;
-  dialog.close(); select(tab);
+  tab.dataset.address = record.address;
+  tab.textContent = record.name; tab.title = record.name; tab.dataset.url = deviceUrl(record.address);
+  return tab;
+}
+
+form.onsubmit = event => {
+  event.preventDefault();
+  if (!deviceUrl(ip.value) || !name.value.trim()) return;
+  write(dialog, async () => {
+    const record = await api(editing ? 'PUT' : 'POST', editing?.dataset.id, {name:name.value.trim(),address:ip.value.trim()});
+    const tab = render(record, editing); dialog.close(); select(tab);
+  });
 };
+
+try {
+  const records = await api('GET');
+  for (const record of records) render(record);
+  if (tabs.firstElementChild) select(tabs.firstElementChild);
+  else $('#empty').hidden = false;
+  for (const button of document.querySelectorAll('.open')) button.disabled = false;
+} catch { $('#load-error').hidden = false; }

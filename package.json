@@ -1,7 +1,8 @@
 {
   "name": "jetkvm-mothership",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "engines": { "node": ">=22.13.0" },
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.js", "test": "node --test test/address.test.js" }
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" }
 }

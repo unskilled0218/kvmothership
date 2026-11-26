@@ -4,7 +4,7 @@
 
 ## Add and switch
 
-Choose **Add instance**, enter a custom name and a URL or IP address, then choose **Add instance** in the dialog. Select another tab to load that device. Arrow keys move between tabs; Enter or Space activates the focused tab. Escape cancels the dialog. Reloading the page clears the list.
+Choose **Add instance**, enter a custom name and a URL or IP address, then choose **Add instance** in the dialog. Select another tab to load that device. Arrow keys move between tabs; Enter or Space activates the focused tab. Escape cancels the dialog. All browsers share the server’s saved list. Reload to see changes made in another browser. Reloading or restarting the server restores the list in creation order and selects its first device.
 
 ## Edit or remove
 

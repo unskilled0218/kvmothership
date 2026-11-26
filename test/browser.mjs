@@ -2,13 +2,20 @@
 import { chromium } from 'playwright';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { startServer } from './server-fixture.js';
 
 const browser = await chromium.connect(process.env.PW_TEST_CONNECT_WS_ENDPOINT);
+const server = await startServer(':memory:');
 try {
   for (const [width, height] of [[1200, 720], [390, 844]]) {
     const page = await browser.newPage({viewport:{width, height}});
     await page.route('http://console.test/**', async route => {
       const path = new URL(route.request().url()).pathname;
+      if (path.startsWith('/api/')) {
+        const req = route.request();
+        const response = await fetch(server.url + path, {method:req.method(), headers:{'Content-Type':'application/json'}, body:req.postData() ?? undefined});
+        return route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
+      }
       const contentType = path === '/' ? 'text/html' : path.endsWith('.css') ? 'text/css' : 'text/javascript';
       await route.fulfill({contentType, body:await readFile(new URL('../public' + (path === '/' ? '/index.html' : path), import.meta.url))});
     });
@@ -30,6 +37,7 @@ try {
       assert(await page.locator('#save').isDisabled());
       await page.getByLabel('IP address').fill(`192.0.2.${i}`);
       await page.locator('#save').click();
+      await page.locator('dialog[open]').waitFor({state:'hidden'});
     }
     await page.keyboard.press('ArrowLeft');
     assert.equal(await page.getByRole('tab', {selected:true}).innerText(), 'Rack device 3');
@@ -47,15 +55,20 @@ try {
     await edit.click();
     await page.getByLabel('Custom name').fill('Proxy rack');
     await page.getByRole('button',{name:'Save changes'}).click();
+    await page.locator('dialog[open]').waitFor({state:'hidden'});
     assert.equal(await consoleBody.getAttribute('data-session'),'active');
+    await page.reload();
+    await page.getByRole('tab',{name:'Proxy rack'}).click();
+    assert.equal(await page.getByRole('link').getAttribute('href'),proxy);
     const remove = page.locator('#remove');
-    async function confirmRemove() { await remove.click(); await page.locator('#discard').click(); }
+    async function confirmRemove() { await remove.click(); await page.locator('#discard').click(); await page.locator('#confirm').waitFor({state:'hidden'}); }
     await remove.click(); await page.keyboard.press('Escape');
     assert(await remove.evaluate(el => el === document.activeElement));
     await confirmRemove();
     assert.equal(await page.getByRole('tab',{selected:true}).innerText(),'Rack device 3');
     await add.click(); await page.getByLabel('Custom name').fill('Replacement');
     await page.getByLabel('URL or IP address').fill(proxy); await page.locator('#save').click();
+    await page.locator('dialog[open]').waitFor({state:'hidden'});
     const ids = await page.getByRole('tab').evaluateAll(els => els.map(el => el.id));
     assert.equal(new Set(ids).size,3);
     await confirmRemove();
@@ -66,4 +79,4 @@ try {
     console.log(`${width} × ${height}: passed`);
     await page.close();
   }
-} finally { await browser.close(); }
+} finally { await server.stop(); await browser.close(); }
