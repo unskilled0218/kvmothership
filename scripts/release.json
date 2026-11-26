@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "gitea": "https://git.lan",
-  "repository": "dev/jetkvm-mothership",
+  "repository": "dev/kvmothership",
   "image": "git.lan/dev/jetkvm-mothership",
   "username": "dev",
   "token_file": "~/.config/token/git",
