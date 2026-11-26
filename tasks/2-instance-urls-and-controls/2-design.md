@@ -4,7 +4,7 @@
 
 ## Review
 
-Status: Draft v1. The label “URL or IP address” is accepted. The four boards below await approval. No other questions remain.
+Status: Approved. The user approved all four v1 boards and the “URL or IP address” label for planning. No questions remain.
 
 Editable Penpot file: `jetkvm-mothership` (`a4387b0c-78f4-80f7-8009-011af1b189cd`), page `2-instance-urls-and-controls` (`43289d42-2571-80a6-8009-011ff68dd4c8`). SVG previews reflect the editable board layers.
 
