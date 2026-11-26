@@ -4,12 +4,13 @@
   <header><div id="tabs" role="tablist" aria-label="Devices"></div><button class="open">+ Add instance</button></header>
   <main>
     <section id="empty"><h1>No instances yet</h1><p>Add a JetKVM to open its remote console.</p><button class="open primary">Add instance</button></section>
-    <section id="panel" role="tabpanel" hidden><aside><span id="status" role="status"></span><a id="direct" target="_blank" rel="noopener noreferrer">Open device directly</a></aside><div id="video"></div></section>
+    <section id="panel" role="tabpanel" hidden><aside><span id="status" role="status"></span><a id="direct" target="_blank" rel="noopener noreferrer">Open device directly</a><button id="edit">Edit</button><button id="remove">Remove</button></aside><div id="video"></div></section>
   </main>
   <dialog aria-labelledby="heading"><form novalidate>
     <h2 id="heading">Add instance</h2>
     <label for="name">Custom name</label><input id="name" maxlength="80" required autofocus aria-describedby="name-error"><small id="name-error" hidden>Enter a custom name.</small>
-    <label for="ip">IP address</label><input id="ip" required placeholder="192.168.1.42" spellcheck="false" autocomplete="off" aria-describedby="ip-error"><small id="ip-error" hidden>Enter a valid IP address.</small>
+    <label for="ip">URL or IP address</label><input id="ip" required placeholder="https://jetkvm.example.com/" spellcheck="false" autocomplete="off" aria-describedby="ip-hint ip-error"><small id="ip-hint">Example: https://kvm.example.com/ or 192.168.0.9</small><small id="ip-error" hidden>Enter an HTTP(S) URL or a bare IP address.</small>
     <footer><button type="button" id="cancel">Cancel</button><button class="primary" id="save" disabled>Add instance</button></footer>
   </form></dialog>
+  <dialog id="confirm" aria-labelledby="remove-title" aria-describedby="remove-note"><h2 id="remove-title"></h2><p id="remove-note">This removes the tab from Mothership. The JetKVM device stays unchanged.</p><footer><button id="keep" autofocus>Cancel</button><button id="discard">Remove</button></footer></dialog>
 </body></html>

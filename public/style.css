@@ -29,3 +29,9 @@ input {width:100%; height:44px; padding:0 12px; color:inherit; border:1px solid 
 [aria-invalid=true] {border-color:#ffbdc5}
 small {margin-top:6px; color:#ffbdc5}
 footer {display:flex; justify-content:flex-end; gap:8px; margin-top:40px}
+aside {justify-content:flex-start; flex-wrap:wrap}
+#status {flex:1; min-width:0}
+#direct {display:inline-flex; align-items:center; min-height:44px}
+#ip-hint {color:#bfcdd9}
+#discard {background:#ffbdc5; color:#101820}
+@media (max-width:600px) {#status {flex-basis:100%} #direct {margin-right:auto}}
