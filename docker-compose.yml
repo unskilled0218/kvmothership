@@ -1,0 +1,12 @@
+services:
+  app:
+    image: git.lan/dev/jetkvm-mothership:0.4.0
+    user: "1000:1000"
+    ports:
+      - "5009:8080"
+    volumes:
+      - instances:/data
+    restart: unless-stopped
+
+volumes:
+  instances:

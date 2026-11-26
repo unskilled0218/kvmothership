@@ -1,1 +1,4 @@
 command.md
+.template-operation.lock
+.release-template/
+.template-transaction/
