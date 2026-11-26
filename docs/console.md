@@ -12,4 +12,4 @@ Select a tab and choose **Edit** to change its name or destination. Renaming kee
 
 ## Connection
 
-Bare IPv4 and IPv6 addresses use HTTP. For a reverse proxy, enter its full URL, such as `https://jetkvm.example.com/`. Both the iframe and **Open device directly** use that destination. The proxy must permit framing by Mothership for the iframe to work. If embedding is blocked or the console stays blank, use the direct link. Switching tabs replaces the previous console; selection does not indicate that the device is online.
+With the [built-in proxy](console-proxy.md), enter the device URL and Mothership embeds it through a dedicated console hostname. **Open device directly** opens the original address. Without proxy configuration, the iframe uses the original address too. Bare IP addresses use HTTP. Switching tabs replaces the previous console; selection does not indicate that the device is online.

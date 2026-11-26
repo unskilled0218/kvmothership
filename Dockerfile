@@ -1,6 +1,6 @@
 FROM node:24-bookworm-slim
 WORKDIR /app
-COPY server.js instances.js package.json ./
+COPY server.js instances.js console-proxy.js package.json ./
 COPY public/ ./public/
 COPY scripts/init-data.js ./init-data.js
 RUN install -d -o 1000 -g 1000 /data

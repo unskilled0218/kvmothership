@@ -1,5 +1,6 @@
 **
 !server.js
+!console-proxy.js
 !instances.js
 !package.json
 !public/

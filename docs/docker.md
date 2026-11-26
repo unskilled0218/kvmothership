@@ -4,7 +4,7 @@
 
 ## Start
 
-After the release is published, use its updated `docker-compose.yml`, run `docker compose up -d` and open `http://localhost:5009`. To use a local build before publication, run `docker build -t git.lan/dev/jetkvm-mothership:0.4.1 .` followed by `docker compose up -d --pull never`.
+Follow the [one-time DNS setup](console-proxy.md), use the updated `docker-compose.yml`, run `docker compose up -d` and open the configured dashboard origin (default `http://dev.lan:5009`). Before publication, run `docker build -t git.lan/dev/jetkvm-mothership:0.5.0 .` followed by `docker compose up -d --pull never`.
 
 ## Storage and identity
 

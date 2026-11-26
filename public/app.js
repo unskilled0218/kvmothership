@@ -84,7 +84,7 @@ function select(tab) {
   const title = `${tab.textContent} remote console`;
   const status = () => `${tab.textContent} · ${tab.dataset.address}`;
   const current = $('#video iframe');
-  if (current?.src === tab.dataset.url && current.dataset.tab === tab.id) {
+  if (current?.src === tab.dataset.console && current.dataset.target === tab.dataset.url && current.dataset.tab === tab.id) {
     current.title = title; $('#status').textContent = status(); return;
   }
   $('#status').textContent = `Opening ${status()}…`;
@@ -92,7 +92,7 @@ function select(tab) {
   frame.title = title; frame.dataset.tab = tab.id;
   frame.allowFullscreen = true;
   frame.onload = () => { if (frame.isConnected) $('#status').textContent = status(); };
-  frame.src = tab.dataset.url;
+  frame.dataset.target = tab.dataset.url; frame.src = tab.dataset.console;
   $('#video').replaceChildren(frame);
 }
 
@@ -112,6 +112,7 @@ function render(record, existing) {
   }
   tab.dataset.address = record.address;
   tab.textContent = record.name; tab.title = record.name; tab.dataset.url = deviceUrl(record.address);
+  tab.dataset.console = record.consoleUrl ?? tab.dataset.url;
   return tab;
 }
 

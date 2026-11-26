@@ -11,3 +11,5 @@ Run `npm start` with Node.js 22.13 or newer (with built-in SQLite) and open `htt
 Mothership saves instances in `data/instances.sqlite`. Set `DB_PATH` to choose another file. In containers, mount its parent directory on persistent storage.
 
 Add devices by IP address or HTTP(S) URL, including reverse proxy URLs. See [Using the device console](docs/console.md) to switch, edit or remove instances.
+
+For Pi-hole → Add instance without per-device Nginx configuration, follow the [built-in console proxy setup](docs/console-proxy.md).
