@@ -5,8 +5,5 @@ services:
     ports:
       - "5009:8080"
     volumes:
-      - instances:/data
+      - ./data:/data
     restart: unless-stopped
-
-volumes:
-  instances:
