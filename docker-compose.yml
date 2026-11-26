@@ -1,4 +1,4 @@
-x-app-user: &app-user "${APP_USER:-1000:1000}"
+x-app-user: &app-user "1000:1000"
 x-storage: &storage
   image: git.lan/dev/jetkvm-mothership:0.5.0
   volumes:
@@ -17,8 +17,8 @@ services:
     <<: *storage
     user: *app-user
     environment:
-      MOTHERSHIP_ORIGIN: ${MOTHERSHIP_ORIGIN:-http://dev.lan:5009}
-      CONSOLE_DOMAIN: ${CONSOLE_DOMAIN:-kvm.lan}
+      MOTHERSHIP_ORIGIN: "http://dev.lan:5009"
+      CONSOLE_DOMAIN: "kvm.lan"
     depends_on:
       init-data:
         condition: service_completed_successfully
