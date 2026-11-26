@@ -1,12 +1,16 @@
 services:
   app:
     image: git.lan/dev/npm:latest
-    container_name: jetkvm-mothership
+    container_name: kvmothership
     stdin_open: true
     tty: true
     ports:
       - 0.0.0.0:5009:8080
+      - "5110-5141:5110-5141"
     environment:
+      HOST: "0.0.0.0"
+      MOTHERSHIP_ORIGIN: "http://192.168.0.15:5009"
+      CONSOLE_PORTS: "5110-5141"
       PW_TEST_CONNECT_WS_ENDPOINT: ws://playwright:3000/
     networks:
       - development
