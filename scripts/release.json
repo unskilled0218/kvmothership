@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "gitea": "https://git.lan",
+  "gitea": "https://git.l.an",
   "repository": "dev/kvmothership",
-  "image": "git.lan/dev/kvmothership",
+  "image": "git.l.an/dev/kvmothership",
   "username": "dev",
   "token_file": "~/.config/token/git",
   "notes": "docs/releases/0.6.0.md",
