@@ -4,7 +4,7 @@
 
 ## Start
 
-Use the updated `docker-compose.yml`, run `docker compose up -d` and open the configured dashboard origin (default `http://192.168.0.15:5009`). Add a device by IP address or URL from the dashboard. Before publication, run `docker build -t git.l.an/dev/kvmothership:1.0.0 .` followed by `docker compose up -d --pull never`.
+Use the updated `docker-compose.yml`, run `docker compose up -d` and open the configured dashboard origin (default `http://192.168.0.15:5009`). Add a device by IP address or URL from the dashboard. Before publication, run `docker build -t git.l.an/dev/kvmothership:1.1.0 .` followed by `docker compose up -d --pull never`.
 
 A device that blocks iframe embedding needs a proxy such as [simple-proxy](https://git.l.an/dev/simple-proxy), saved as its address.
 
