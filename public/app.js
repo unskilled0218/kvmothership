@@ -18,11 +18,7 @@ async function write(modal, action) {
   if (busy) return;
   busy = true; modal.inert = true;
   const error = modal.querySelector('[role=alert]'); error.hidden = true;
-  error.dataset.defaultText ??= error.textContent;
-  try { await action(); } catch (failure) {
-    error.textContent = failure.status === 409 ? 'No unused console ports. Extend the configured port range and retry.' : error.dataset.defaultText;
-    error.hidden = false;
-  }
+  try { await action(); } catch { error.hidden = false; }
   finally { busy = false; modal.inert = false; }
 }
 for (const modal of document.querySelectorAll('dialog')) {
@@ -88,7 +84,7 @@ function select(tab) {
   const title = `${tab.textContent} remote console`;
   const status = () => `${tab.textContent} · ${tab.dataset.address}`;
   const current = $('#video iframe');
-  if (current?.src === tab.dataset.console && current.dataset.target === tab.dataset.url && current.dataset.tab === tab.id) {
+  if (current?.src === tab.dataset.url && current.dataset.tab === tab.id) {
     current.title = title; $('#status').textContent = status(); return;
   }
   $('#status').textContent = `Opening ${status()}…`;
@@ -96,7 +92,7 @@ function select(tab) {
   frame.title = title; frame.dataset.tab = tab.id;
   frame.allowFullscreen = true;
   frame.onload = () => { if (frame.isConnected) $('#status').textContent = status(); };
-  frame.dataset.target = tab.dataset.url; frame.src = tab.dataset.console;
+  frame.src = tab.dataset.url;
   $('#video').replaceChildren(frame);
 }
 
@@ -116,7 +112,6 @@ function render(record, existing) {
   }
   tab.dataset.address = record.address;
   tab.textContent = record.name; tab.title = record.name; tab.dataset.url = deviceUrl(record.address);
-  tab.dataset.console = record.consoleUrl ?? tab.dataset.url;
   return tab;
 }
 

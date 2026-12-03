@@ -12,4 +12,6 @@ Select a tab and choose **Edit** to change its name or destination. Renaming kee
 
 ## Connection
 
-With the [built-in proxy](console-proxy.md), enter a device IP and Mothership embeds it through a dedicated console port. **Open device directly** opens the original address. Without proxy configuration, the iframe uses the original address too. Bare IP addresses use HTTP. Switching tabs replaces the previous console; selection does not indicate that the device is online.
+Each tab opens the device at its saved address in an iframe. **Open device directly** opens the same address in a new tab. Bare IP addresses use HTTP. Switching tabs replaces the previous console; selection does not indicate that the device is online.
+
+A device that blocks iframe embedding must be reached through a proxy such as [simple-proxy](https://git.l.an/dev/simple-proxy). Save the proxy URL as the device address.
